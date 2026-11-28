@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>WiFi ALEXANDRE</title>
+
+<!-- Détection portail captif iOS/Android -->
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    color: white;
+    padding: 40px 20px 30px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.686);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.7s ease-out;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #e0c3fc, #8ec5fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+header p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.wifi-icon {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 12px;
+    animation: pulse 2.5s infinite;
+}
+
+/* SECTION */
+.section {
+    background: white;
+    padding: 35px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: fadeInUp 0.7s ease-out both;
+}
+
+.section:nth-child(2) { animation-delay: 0.1s; }
+.section:nth-child(3) { animation-delay: 0.2s; }
+.section:nth-child(4) { animation-delay: 0.3s; }
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.step-badge {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.section h2 {
+    color: #1a1a2e;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* CARDS (OFFRES) */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.card {
+    background: #f8f9ff;
+    color: #1a1a2e;
+    padding: 18px 12px;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid #e8eaf6;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(15, 52, 96, 0.18);
+    border-color: #0f3460;
+}
+
+.card small {
+    display: block;
+    font-size: 0.78rem;
+    color: #666;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.card.active {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    color: white;
+    border-color: #0f3460;
+    box-shadow: 0 12px 30px rgba(15, 52, 96, 0.35);
+    transform: scale(1.04);
+}
+
+.card.active small {
+    color: rgba(255,255,255,0.85);
+}
+
+/* SELECT */
+select {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 18px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    border: 2px solid #e8eaf6;
+    font-size: 1rem;
+    display: block;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #1a1a2e;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f3460' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 44px;
+}
+
+select:focus {
+    outline: none;
+    border-color: #0f3460;
+    box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+/* BUTTONS */
+button {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    padding: 15px 28px;
+    margin: 12px auto;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-family: 'Nunito', sans-serif;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(15, 52, 96, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 10px 30px rgba(15, 52, 96, 0.4);
+}
+
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+}
+
+.btn-whatsapp:hover {
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
+}
+
+/* INPUTS */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 18px;
+    margin: 8px auto;
+    border-radius: 12px;
+    border: 2px solid #e8eaf6;
+    font-size: 1rem;
+    display: block;
+    transition: all 0.3s ease;
+    font-family: 'Nunito', sans-serif;
+    color: #1a1a2e;
+    background: #f8f9ff;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #0f3460;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+input::placeholder {
+    color: #aab0c6;
+    font-weight: 600;
+}
+
+/* FORM */
+form {
+    text-align: center;
+    margin: 16px 0;
+}
+
+/* MESSAGES */
+.msg-error {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    max-width: 420px;
+    font-size: 0.95rem;
+    text-align: center;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    border: 2px solid #fca5a5;
+    color: #991b1b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    animation: shake 0.4s ease;
+}
+
+.msg-warning {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    max-width: 420px;
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #fbbf24;
+    color: #92400e;
+}
+
+.msg-info {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    max-width: 420px;
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: 600;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    border: 2px solid #93c5fd;
+    color: #1e40af;
+}
+
+/* DIVIDER */
+.divider {
+    text-align: center;
+    color: #aab0c6;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 16px 0;
+    position: relative;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 38%;
+    height: 1px;
+    background: #e8eaf6;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    padding: 24px 20px;
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ANIMATIONS */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%       { transform: translateX(-6px); }
+    60%       { transform: translateX(6px); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.8rem; }
+    .section { padding: 24px 18px; }
+    .section h2 { font-size: 1.2rem; }
+    .cards { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card { padding: 12px 8px; font-size: 0.88rem; }
+}
+
+@media (max-width: 380px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    header h1 { font-size: 1.5rem; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- HEADER -->
+<header>
+    <span class="wifi-icon">📡</span>
+    <h1>WiFi ALEXANDRE</h1>
+    <p>Portail de connexion · Cité Fraternité</p>
+</header>
+
+<!-- BLOC DE BIENVENUE / DESCRIPTION -->
+<div class="section" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); box-shadow: none; color: white; animation-delay: 0.05s;">
+    <p style="text-align:center; font-size:1.05rem; font-weight:600; line-height:1.9; color:rgba(255,255,255,0.9);">
+        👋 Bienvenue sur le portail WiFi de la <strong style="color:#e0c3fc;">Cité Fraternité</strong>.<br>
+        Pour accéder à Internet, suivez les <strong style="color:#8ec5fc;">3 étapes simples</strong> ci-dessous :
+    </p>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px; text-align:center;">
+        <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:14px 18px; min-width:160px; flex:1; max-width:220px;">
+            <div style="font-size:1.6rem; margin-bottom:6px;">🛒</div>
+            <div style="font-weight:700; font-size:0.95rem; color:#e0c3fc;">Étape 1</div>
+            <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:4px;">Choisissez votre offre internet selon la durée souhaitée</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:14px 18px; min-width:160px; flex:1; max-width:220px;">
+            <div style="font-size:1.6rem; margin-bottom:6px;">💳</div>
+            <div style="font-weight:700; font-size:0.95rem; color:#e0c3fc;">Étape 2</div>
+            <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:4px;">Effectuez votre paiement via Orange Money</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:14px 18px; min-width:160px; flex:1; max-width:220px;">
+            <div style="font-size:1.6rem; margin-bottom:6px;">🔐</div>
+            <div style="font-weight:700; font-size:0.95rem; color:#e0c3fc;">Étape 3</div>
+            <div style="font-size:0.85rem; color:rgba(255,255,255,0.75); margin-top:4px;">Entrez vos identifiants reçus pour vous connecter</div>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:18px; font-size:0.85rem; color:rgba(255,255,255,0.55);">
+        En cas de difficulté, contactez l'administrateur via WhatsApp (bouton en bas de page).
+    </p>
+</div>
+
+<!-- ÉTAPE 1 : OFFRES -->
+<div class="section">
+    <div class="section-title">
+        <div class="step-badge">1</div>
+        <h2>Choisissez votre offre</h2>
+    </div>
+
+    <div class="cards" id="offres">
+        <div class="card" onclick="choisir(this, 100)">100 FCFA<small>Illimité 1 heure</small></div>
+        <div class="card" onclick="choisir(this, 200)">200 FCFA<small>Illimité 3 heures</small></div>
+        <div class="card" onclick="choisir(this, 500)">500 FCFA<small>Illimité 1 jour</small></div>
+        <div class="card" onclick="choisir(this, 1500)">1 500 FCFA<small>Illimité 1 semaine</small></div>
+        <div class="card" onclick="choisir(this, 5500)">5 500 FCFA<small>Illimité 1 mois</small></div>
+    </div>
+</div>
+
+<!-- ÉTAPE 2 : PAIEMENT -->
+<div class="section">
+    <div class="section-title">
+        <div class="step-badge">2</div>
+        <h2>Mode de paiement</h2>
+    </div>
+
+    <select id="operateur">
+        <option value="ORANGE">💛 Orange Money</option>
+        <option value="MTN">🟡 MTN Mobile Money</option>
+    </select>
+
+    <div class="msg-warning">
+        ⚠️ MTN Mobile Money est momentanément indisponible.<br>
+        Veuillez utiliser Orange Money ou contacter l'administrateur.
+    </div>
+
+    <button class="btn-primary" onclick="continuer()">Continuer vers le paiement →</button>
+
+    <div class="msg-info">
+        💻 Sur ordinateur, un QR code vous sera présenté.<br>
+        📱 Sur téléphone, vous payez directement.
+    </div>
+</div>
+
+<!-- ÉTAPE 3 : CONNEXION -->
+<div class="section">
+    <div class="section-title">
+        <div class="step-badge">3</div>
+        <h2>Connexion</h2>
+    </div>
+
+    <!-- ✅ CORRECTION MIKROTIK : action, name="login", champs dst + error -->
+    <form action="$(link-login-only)" method="post" name="login">
+
+        <!-- Champ obligatoire pour la redirection après connexion -->
+        <input type="hidden" name="dst" value="$(link-orig)">
+
+        <!-- ✅ Affichage des erreurs MikroTik -->
+        $(if error)
+        <div class="msg-error">
+            ⚠️ $(error)
+        </div>
+        $(endif)
+
+        <input type="text"
+               name="username"
+               placeholder="Nom d'utilisateur"
+               autocomplete="username"
+               autocorrect="off"
+               autocapitalize="none"
+               spellcheck="false">
+
+        <input type="password"
+               name="password"
+               placeholder="Mot de passe"
+               autocomplete="current-password">
+
+        <button type="submit" class="btn-primary">🔐 Se connecter</button>
+    </form>
+
+    <div class="divider">ou</div>
+
+    <p style="text-align:center; color:#666; font-size:0.9rem; margin-bottom:12px; font-weight:600;">
+        Vous n'avez pas encore d'identifiants ?
+    </p>
+
+    <button class="btn-whatsapp" onclick="whatsapp()">
+        💬 Contacter l'administrateur sur WhatsApp
+    </button>
+</div>
+```
+
+</div>
+
+<footer>
+    &copy; 2025 WiFi Fraternité · Connexion sécurisée
+</footer>
+
+<script>
+let montant = 0;
+
+function choisir(el, m) {
+    montant = m;
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+}
+
+function continuer() {
+    var op = document.getElementById("operateur").value;
+
+    if (montant === 0) {
+        alert("Veuillez sélectionner une offre avant de continuer.");
+        return;
+    }
+
+    if (op === "MTN") {
+        alert("MTN est indisponible pour le moment. Veuillez utiliser Orange Money ou contacter l'administrateur.");
+        return;
+    }
+
+    window.location.href = "paiement.html?montant=" + montant;
+}
+
+function whatsapp() {
+    var msg = "Bonjour, je souhaite obtenir un accès WiFi pour la Cité de la Fraternité.";
+    window.open("https://wa.me/237698202096?text=" + encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>

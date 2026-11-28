@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Paiement WiFi Fraternité</title>
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    color: white;
+    padding: 35px 20px 28px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    animation: slideDown 0.7s ease-out;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #e0c3fc, #8ec5fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+}
+
+/* SECTION */
+.section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: fadeInUp 0.7s ease-out both;
+}
+
+.section:nth-child(2) { animation-delay: 0.1s; }
+.section:nth-child(3) { animation-delay: 0.2s; }
+.section:nth-child(4) { animation-delay: 0.3s; }
+
+/* MONTANT */
+.montant-badge {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.montant-badge .label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.montant-badge .amount {
+    font-size: 2.4rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #e0c3fc, #8ec5fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* SECTION TITLE */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1a1a2e;
+}
+
+/* MESSAGES */
+.msg-info {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    border: 2px solid #93c5fd;
+    color: #1e40af;
+    line-height: 1.7;
+}
+
+.msg-warning {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #fbbf24;
+    color: #92400e;
+    line-height: 1.7;
+}
+
+/* USSD BOX */
+.ussd-box {
+    background: #f8f9ff;
+    padding: 18px;
+    border-radius: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f3460;
+    border: 2px solid #e8eaf6;
+    text-align: center;
+    margin-bottom: 16px;
+    word-break: break-all;
+    letter-spacing: 1px;
+}
+
+/* QR */
+.qr-wrapper {
+    text-align: center;
+    margin: 16px 0;
+    display: none;
+}
+
+.qr-wrapper.visible {
+    display: block;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+#qrcode {
+    background: white;
+    padding: 16px;
+    border-radius: 16px;
+    display: inline-block;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    border: 2px solid #e8eaf6;
+}
+
+/* BUTTONS */
+button, .btn-link {
+    display: block;
+    width: 100%;
+    padding: 15px 24px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+
+button:hover, .btn-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+button:active, .btn-link:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: white;
+    box-shadow: 0 4px 15px rgba(15,52,96,0.3);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 4px 15px rgba(16,185,129,0.25);
+}
+
+.btn-green:hover {
+    box-shadow: 0 10px 30px rgba(16,185,129,0.35);
+}
+
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    box-shadow: 0 4px 15px rgba(37,211,102,0.25);
+}
+
+.btn-whatsapp:hover {
+    box-shadow: 0 10px 30px rgba(37,211,102,0.35);
+}
+
+.btn-back {
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.btn-back:hover {
+    background: #e2e8f0;
+    box-shadow: none;
+    transform: none;
+}
+
+/* PRESENTIEL */
+.presentiel-option {
+    background: #f8f9ff;
+    border: 2px solid #e8eaf6;
+    border-left: 4px solid #0f3460;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.presentiel-option:hover {
+    box-shadow: 0 4px 12px rgba(15,52,96,0.1);
+    transform: translateX(3px);
+}
+
+.presentiel-option .opt-title {
+    font-weight: 800;
+    color: #0f3460;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.presentiel-option .opt-desc {
+    color: #555;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.location-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 1px solid #fbbf24;
+    color: #92400e;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-top: 8px;
+}
+
+/* DIVIDER */
+.divider {
+    text-align: center;
+    color: #aab0c6;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: 14px 0;
+    position: relative;
+}
+.divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #e8eaf6;
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    padding: 20px;
+    font-size: 0.82rem;
+}
+
+/* ANIMATIONS */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    header h1 { font-size: 1.6rem; }
+    .section { padding: 22px 16px; }
+    .montant-badge .amount { font-size: 2rem; }
+    .ussd-box { font-size: 1rem; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- HEADER -->
+<header>
+    <h1>💳 Paiement WiFi</h1>
+    <p>Cité Fraternité · Connexion sécurisée</p>
+</header>
+
+<!-- MONTANT + USSD -->
+<div class="section">
+    <div class="montant-badge">
+        <div class="label">Montant à payer</div>
+        <div class="amount" id="montantDisplay">—</div>
+    </div>
+
+    <div class="section-title">
+        <h2>📞 Paiement Orange Money</h2>
+    </div>
+
+    <div class="msg-info">
+        💡 <strong>Comment payer ?</strong><br>
+        • <strong>Sur téléphone :</strong> appuyez sur <em>"Payer maintenant"</em> — le composeur s'ouvre automatiquement.<br>
+        • <strong>Sur ordinateur :</strong> scannez le QR code avec votre téléphone Android ou iPhone.
+    </div>
+
+    <p style="font-size:0.85rem; color:#888; font-weight:600; text-align:center; margin-bottom:8px;">Code USSD à composer :</p>
+    <div class="ussd-box" id="ussdDisplay">chargement...</div>
+
+    <!--
+        ✅ CORRECTION iOS :
+        Sur iPhone, window.location.href = "tel:..." est bloqué par le portail captif.
+        La solution fiable est un vrai lien <a href="tel:..."> natif.
+        On génère ce lien dynamiquement en JavaScript et on l'affiche comme bouton.
+    -->
+    <a id="payerBtn" class="btn-link btn-green" href="#">
+        📞 Payer maintenant
+    </a>
+
+    <button class="btn-primary" onclick="copier()">
+        📋 Copier le code USSD
+    </button>
+
+    <!-- QR CODE (visible uniquement sur desktop) -->
+    <div class="qr-wrapper" id="qrWrapper">
+        <p style="font-size:0.85rem; color:#888; font-weight:600; margin-bottom:12px;">
+            Scannez ce QR code avec votre téléphone :
+        </p>
+        <div id="qrcode"></div>
+    </div>
+
+    <div class="msg-warning" id="warningQR" style="display:none;">
+        ⚠️ Si le QR code ne s'affiche pas, composez manuellement le code USSD ci-dessus depuis votre téléphone.
+    </div>
+</div>
+
+<!-- PAIEMENT EN PRÉSENTIEL -->
+<div class="section">
+    <div class="section-title">
+        <h2>🏪 Paiement en présentiel</h2>
+    </div>
+
+    <p style="color:#666; font-size:0.9rem; margin-bottom:16px; line-height:1.7;">
+        Vous pouvez aussi payer directement auprès de l'administrateur, soit via WhatsApp, soit en vous déplaçant à la chambre <strong>S9</strong>.
+    </p>
+
+    <div class="presentiel-option">
+        <div class="opt-title">💬 Option 1 — Via WhatsApp</div>
+        <div class="opt-desc">Envoyez un message à l'administrateur pour convenir d'un paiement.</div>
+    </div>
+
+    <div class="presentiel-option">
+        <div class="opt-title">🚪 Option 2 — Visite directe</div>
+        <div class="opt-desc">Rendez-vous directement auprès de l'administrateur.</div>
+        <span class="location-tag">📍 Chambre S9 · Cité Fraternité</span>
+    </div>
+
+    <button class="btn-whatsapp" onclick="whatsapp()">
+        💬 Contacter l'administrateur sur WhatsApp
+    </button>
+</div>
+
+<!-- RETOUR -->
+<div class="section" style="padding: 20px 30px;">
+    <button class="btn-back" onclick="window.history.back()">
+        ← Retour au portail
+    </button>
+</div>
+```
+
+</div>
+
+<footer>
+    Après paiement, contactez l'administrateur pour recevoir vos identifiants de connexion.
+</footer>
+
+<script src="qrcode.min.js"></script>
+
+<script>
+// ─── Récupération du montant depuis l'URL ───────────────────────────────────
+const params  = new URLSearchParams(window.location.search);
+const montant = params.get("montant") || "1500";
+
+// ─── Construction du code USSD ──────────────────────────────────────────────
+const ussdBrut = "#150*1*1*698201296*" + montant + "*1#";
+
+// ─── Affichage du montant et du code USSD ───────────────────────────────────
+document.getElementById("montantDisplay").textContent = parseInt(montant).toLocaleString("fr-FR") + " FCFA";
+document.getElementById("ussdDisplay").textContent    = ussdBrut;
+
+// ─── CORRECTION iOS ─────────────────────────────────────────────────────────
+// Sur Android : window.location.href = "tel:..." fonctionne.
+// Sur iPhone  : le portail captif bloque window.location.href vers tel:.
+//               La seule méthode fiable est un vrai lien natif <a href="tel:...">.
+//               iOS interprète tel: sans encoder les #.
+// On encode uniquement les espaces éventuels, pas les #.
+var payerBtn = document.getElementById("payerBtn");
+payerBtn.href = "tel:" + ussdBrut;  // ✅ # NON encodés → fonctionne sur iOS ET Android
+
+// ─── Détection desktop → afficher QR code ───────────────────────────────────
+var isDesktop = !(/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+
+if (isDesktop) {
+    var qrWrapper = document.getElementById("qrWrapper");
+    qrWrapper.classList.add("visible");
+    document.getElementById("warningQR").style.display = "block";
+
+    try {
+        // Sur desktop on encode les # pour le QR car c'est une URL dans une image
+        var telQR = "tel:" + ussdBrut.replace(/#/g, "%23");
+        new QRCode(document.getElementById("qrcode"), {
+            text: telQR,
+            width: 200,
+            height: 200,
+            colorDark: "#1a1a2e",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    } catch(e) {
+        document.getElementById("qrcode").innerHTML =
+            '<p style="color:#999; font-size:0.85rem; padding:20px;">QR code indisponible</p>';
+    }
+}
+
+// ─── Copier le code USSD ────────────────────────────────────────────────────
+function copier() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ussdBrut).then(function() {
+            alert("✅ Code USSD copié !\n\n" + ussdBrut);
+        }).catch(function() {
+            fallbackCopier();
+        });
+    } else {
+        fallbackCopier();
+    }
+}
+
+function fallbackCopier() {
+    // Méthode alternative pour les navigateurs anciens du portail captif
+    var ta = document.createElement("textarea");
+    ta.value = ussdBrut;
+    ta.style.position = "fixed";
+    ta.style.opacity  = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+        document.execCommand("copy");
+        alert("✅ Code USSD copié !\n\n" + ussdBrut);
+    } catch(e) {
+        alert("Code à composer manuellement :\n\n" + ussdBrut);
+    }
+    document.body.removeChild(ta);
+}
+
+// ─── WhatsApp ────────────────────────────────────────────────────────────────
+function whatsapp() {
+    var msg = "Bonjour, je souhaite payer " + montant + " FCFA pour le WiFi Fraternité.";
+    window.open("https://wa.me/237698201296?text=" + encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
